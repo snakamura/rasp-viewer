@@ -1,12 +1,12 @@
 // Used for the selectors and for auto populating other structures
 const cModels = {
-    "TIR": {
-        "description": "TIR 2km",
-        "center":   ["50", "12"],
+    "YST": {
+        "description": "YST 2km",
+        "center":   ["36.257628", "140.166469"],
         "resolution": 2, // in km
         "days": [-1, 0, 1],
-        "hours": ["0800", "0900", "1000", "1100", "1200", "1300", "1400", "1500", "1600", "1700", "1800", "1900", "2000"],
-        "timezone": "Europe/Berlin",
+        "hours": ["0900", "1000", "1100", "1200", "1300", "1400", "1500", "1600", "1700", "1800"],
+        "timezone": "Asia/Tokyo",
         "zoom": 7,
         "parameters": [
             // Thermal
@@ -179,17 +179,9 @@ const cParameters = {
 };
 
 const cMeteograms = {
-    "TIR": {
+    "YST": {
         // keys: "Someplace" -> meteogram_Someplace, ...
-        "Tirschenreuth":      { "name": "Tirschenreuth",     "location": ["49.8741", "12.3272"]},
-        "Oberhinkofen":       { "name": "Oberhinkofen",      "location": ["48.9523", "12.1462"]},
-        "Bamberg":            { "name": "Bamberg",           "location": ["49.9179", "10.9121"]},
-        "Jena":               { "name": "Jena",              "location": ["50.9164", "11.7171"]},
-        "Noerdlingen":        { "name": "Nördlingen",        "location": ["48.8703", "10.5034"]},
-        "Grossrueckerswalde": { "name": "Großrückerswalde",  "location": ["50.6431", "13.1274"]},
-        "Klatovy":            { "name": "Klatovy",           "location": ["49.4172", "13.3215"]},
-        "Wasserkuppe":        { "name": "Wasserkuppe",       "location": ["50.4989", "9.9541"]},
-        "Sonnen":             { "name": "Sonnen",            "location": ["48.6823", "13.6949"]}
+        "Ashio":      { "name": "Ashio",     "location": ["36.257628", "140.166469"]},
     }
 };
 
@@ -219,7 +211,7 @@ const cDefaults = {
     zoom: 7,
     minZoom: 6,
     maxZoom: 13,
-    model: "TIR",                   // default model to start on
+    model: "YST",                   // default model to start on
     parameter: "wstar",     // which paramter to start on
     startHour: '1300',
     opacityLevel: 0.7,
