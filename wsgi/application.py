@@ -1,3 +1,4 @@
+import json
 import netCDF4 as nc
 import wrf
 import numpy as np
@@ -79,7 +80,7 @@ def application(environ, start_response):
             status = "200 OK"
             response_headers = [("Content-type", "application/json")]
             start_response(status, response_headers)
-            return [bytes(str(sounding_data).replace("'", "\""), encoding="utf-8")]
+            return [json.dumps(sounding_data, default=float).encode()]
         elif kind == "crosssection":
             levels, terrain, cross = crosssection(q, wrf_filename)
             result = np.concatenate((np.array(cross.shape), levels, terrain, cross.flatten()), dtype=np.int32)
